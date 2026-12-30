@@ -274,7 +274,7 @@ ul li.iplib-note { grid-column: 1 / -1; background: none; border: 0; padding: 0 
     <div class="av-sec-head"><div><h2>Recruiting</h2><p>Roles IPT is recruiting for</p></div></div>
     <div class="av-tablewrap">
       <table class="av-table" data-source="recruiting_roles" data-row-key="Role">
-        <thead><tr><th data-field="Role">Role</th><th data-field="Status">Stage</th><th data-field="Hires">Hires</th><th data-field="Latest update">Notes</th><th data-field="Updated" class="hide-narrow">As of</th></tr></thead>
+        <thead><tr><th data-field="Role">Role</th><th data-field="Status">Stage</th><th data-field="Hires">Hires</th><th data-field="Updated" class="hide-narrow">As of</th></tr></thead>
         <tbody data-draw="roles-body"></tbody>
       </table>
     </div>
@@ -757,7 +757,7 @@ dash.draw('roles-body', (tb) => {
     const tr = el('tr'); tr.dataset.key = encodeURIComponent(r.Role);
     const [label, cls] = STAGE[r.Status] || [r.Status, ''];
     const st = el('td'); st.appendChild(el('span', 'av-stage' + (cls ? ' ' + cls : ''), label));
-    tr.append(el('td', null, r.Role), st, el('td', 'nowrap', r.Hires || '—'), el('td', null, r['Latest update']), el('td', 'nowrap hide-narrow', fmtDay(r.Updated)));
+    tr.append(el('td', null, r.Role), st, el('td', 'nowrap', r.Hires || '—'), el('td', 'nowrap hide-narrow', fmtDay(r.Updated)));
     tb.appendChild(tr);
   }
 });
